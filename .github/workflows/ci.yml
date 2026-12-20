@@ -1,0 +1,22 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-go@v6
+        with:
+          go-version-file: go.mod
+          cache: true
+      - run: go vet ./...
+      - run: go test ./...
+      - name: Build c-shared
+        run: |
+          CGO_ENABLED=1 go build -buildmode=c-shared -o /tmp/pool-quota-view.so .
+          rm -f /tmp/pool-quota-view.so /tmp/pool-quota-view.h

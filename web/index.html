@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Quota Management</title>
+  <style>/* APP_CSS */</style>
+</head>
+<body>
+  <div id="login" class="login hidden">
+    <form id="login-form" class="login-card">
+      <h1>Quota Management</h1>
+      <p>Enter the API key for your pool. Only accounts bound to that key are shown.</p>
+      <label for="api-key">API key</label>
+      <input id="api-key" name="api-key" type="password" autocomplete="off" spellcheck="false">
+      <button type="submit">View quota</button>
+      <p id="login-error" class="error" hidden></p>
+    </form>
+  </div>
+
+  <main id="app" class="page hidden">
+    <header class="topbar">
+      <div>
+        <h1>Quota Management</h1>
+        <p id="account-count" class="subtitle">0 accounts</p>
+      </div>
+      <div class="topbar-actions">
+        <button id="refresh" class="primary" type="button">Refresh quotas on this page</button>
+        <button id="logout" type="button">Sign out</button>
+      </div>
+    </header>
+    <p id="status" class="status" hidden></p>
+    <section id="cards" class="cards"></section>
+    <section class="timeline-wrap">
+      <div class="timeline-head">
+        <h2>Quota windows</h2>
+        <p>See when each account's limits come back.</p>
+      </div>
+      <div id="timeline" class="timeline"></div>
+    </section>
+  </main>
+  <script>/* APP_JS */</script>
+</body>
+</html>
