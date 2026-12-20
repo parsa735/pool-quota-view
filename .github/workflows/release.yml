@@ -37,6 +37,8 @@ jobs:
             goarch: amd64
             runner: ubuntu-24.04
             ext: so
+            goamd64: v1
+            cgo_cflags: "-march=x86-64"
           - goos: linux
             goarch: arm64
             runner: ubuntu-24.04-arm
@@ -74,14 +76,13 @@ jobs:
           echo "LIB_NAME=${PLUGIN_ID}.${{ matrix.ext }}" >> "${GITHUB_ENV}"
           echo "ARCHIVE_NAME=${PLUGIN_ID}_${VERSION}_${{ matrix.goos }}_${{ matrix.goarch }}.zip" >> "${GITHUB_ENV}"
       - name: Build shared library
+        env:
+          GOAMD64: ${{ matrix.goamd64 }}
+          CGO_CFLAGS: ${{ matrix.cgo_cflags }}
         run: |
           set -euo pipefail
           mkdir -p dist
-          extra_cflags=()
-          if [[ "${{ matrix.goos }}" == "linux" && "${{ matrix.goarch }}" == "amd64" ]]; then
-            extra_cflags+=(CGO_CFLAGS="-march=x86-64" GOAMD64=v1)
-          fi
-          env CGO_ENABLED=1 GOOS=${{ matrix.goos }} GOARCH=${{ matrix.goarch }} "${extra_cflags[@]}" \
+          CGO_ENABLED=1 GOOS=${{ matrix.goos }} GOARCH=${{ matrix.goarch }} \
             go build -trimpath -buildmode=c-shared \
               -ldflags "-s -w -X main.pluginVersion=${VERSION}" \
               -o "dist/${LIB_NAME}" .
